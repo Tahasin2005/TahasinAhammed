@@ -1401,9 +1401,14 @@
         /* 2) ডেস্কটপ: হিরো সেকশন স্ক্রিনের সাইজ অনুযায়ী বড় হবে */
         @media (min-width: 1025px) {
             .hero-grid {
-                --fw: clamp(400px, 28vw, 620px);
+                /* ছবির আকার স্ক্রিনের প্রস্থ ও উচ্চতা দুটো অনুযায়ীই সীমিত থাকবে,
+                   যাতে মাথা কখনো টপ বারে না লাগে */
+                --fw: clamp(340px, min(28vw, calc((100vh - 200px) / 1.5)), 620px);
                 grid-template-columns: 1fr calc(var(--fw) + 20px);
                 gap: clamp(40px, 4vw, 100px);
+            }
+            .hero-img-wrap {
+                padding-top: calc(var(--fw) * 0.2);
             }
             .hero-name {
                 font-size: clamp(54px, 5.2vw, 130px);
